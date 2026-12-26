@@ -1,0 +1,26 @@
+flowchart TD
+    Start([Начало: входная карта lines, startDir = E]) --> Validate[Валидация карты:<br/>непустота, равная длина строк,<br/>символы # . S G, ровно 1 S и 1 G]
+    Validate --> ValidCheck{Карта<br/>корректна?}
+    ValidCheck -- Нет --> ErrEnd([Возврат: error<br/>сообщение об ошибке входа])
+    ValidCheck -- Да --> Init[Инициализация:<br/>pos = S, dir = E,<br/>path = &#91;S&#93;, states = &#123;&#125;, checks = 0]
+
+    Init --> GoalCheck{Текущая клетка<br/>pos == G?}
+    GoalCheck -- Да --> FoundEnd([Возврат: found,<br/>path, moves, checks])
+    GoalCheck -- Нет --> StateCheck{Состояние<br/>row, col, dir<br/>уже в states?}
+
+    StateCheck -- Да --> CycleEnd([Возврат: cycle,<br/>path, moves, checks])
+    StateCheck -- Нет --> SaveState[Сохранить state = row,col,dir<br/>в states; moved = false]
+
+    SaveState --> LoopDir[Цикл по поворотам:<br/>направо +1, прямо 0, налево -1, назад +2]
+    LoopDir --> CalcNext[nextDir = turnRobot&#40;dir, rot&#41;<br/>nextPos = шаг по nextDir<br/>checks = checks + 1]
+    CalcNext --> StepCheck{canStep&#40;nextPos&#41;?<br/>в границах карты<br/>и не стена #}
+
+    StepCheck -- Да --> DoMove[dir = nextDir, pos = nextPos<br/>добавить pos в path<br/>moved = true, прервать цикл]
+    StepCheck -- Нет --> MoreDirs{Остались<br/>непроверенные<br/>направления?}
+
+    MoreDirs -- Да --> LoopDir
+    MoreDirs -- Нет --> MovedCheck{moved == true?}
+    DoMove --> MovedCheck
+
+    MovedCheck -- Да --> GoalCheck
+    MovedCheck -- Нет --> TrappedEnd([Возврат: trapped,<br/>path, moves, checks])
