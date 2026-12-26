@@ -36,7 +36,7 @@
 
 Редактируемый исходник блок-схемы сохранён в файле [`flowchart.mmd`](flowchart.mmd).
 
-![Блок-схема контроллера робота по правилу правой руки](flowchart.svg)
+![Блок-схема контроллера робота по правилу правой руки](./flowchart.png)
 
 ---
 
@@ -122,14 +122,14 @@
 ### Проверка синтаксиса (`php -l robot.php`)
 
 ```text
-PS S:\Уник курс 1 сем\Инфа\lab07> php -l robot.php
+PS S:\Уник\2 курс 1 сем\Инфа\lab07> php -l robot.php
 No syntax errors detected in robot.php
 ```
 
 ### Запуск контроллера и проверки Варианта 3 (`php robot.php`)
 
 ```text
-PS S:\Уник курс 1 сем\Инфа\lab07> php robot.php
+PS S:\Уник\2 курс 1 сем\Инфа\lab07> php robot.php
 === ПРОВЕРКА КОРРЕКТНЫХ КАРТ (A-E и Вариант 3) ===
 
 [A (Прямой коридор)]
@@ -171,7 +171,7 @@ Right Hand: {"status":"cycle","moves":9,"checks":21,"path":[[1,1],[2,1],[3,1],[3
 ### Запуск эталонного BFS (`php maze.php`)
 
 ```text
-PS S:\Уник курс 1 сем\Инфа\lab07> php maze.php
+PS S:\Уник\2 курс 1 сем\Инфа\lab07> php maze.php
 {"case":"corridor","bfs":{"status":"found","path":[[1,1],[1,2],[1,3],[1,4],[1,5]],"moves":4,"processed":5,"checks":16},"right_hand":{"status":"found","path":[[1,1],[1,2],[1,3],[1,4],[1,5]],"moves":4,"processed":4,"checks":8}}
 {"case":"dead_end","bfs":{"status":"found","path":[[1,1],[2,1],[3,1],[3,2],[3,3],[2,3],[1,3],[1,4],[1,5]],"moves":8,"processed":9,"checks":32},"right_hand":{"status":"found","path":[[1,1],[2,1],[3,1],[3,2],[3,3],[2,3],[1,3],[1,4],[1,5]],"moves":8,"processed":8,"checks":16}}
 {"case":"no_path","bfs":{"status":"no_path","path":[],"moves":null,"processed":1,"checks":4},"right_hand":{"status":"trapped","path":[[1,1]],"moves":0,"processed":1,"checks":4}}
@@ -183,7 +183,7 @@ PS S:\Уник курс 1 сем\Инфа\lab07> php maze.php
 
 ## 7. Использование ИИ и проверка результата
 
-При выполнении работы ИИ-ассистент использовался как вспомогательный инструмент для структурирования реализации контроллера `robot.php` на базе `starter.php`, генерации векторной блок-схемы (`flowchart.svg` / `flowchart.mmd`) и оформления таблиц отчёта.
+При выполнении работы ИИ-ассистент использовался как вспомогательный инструмент для структурирования реализации контроллера `robot.php` на базе `starter.php`, генерации блок-схемы (`flowchart.png` / `flowchart.mmd`) и оформления таблиц отчёта.
 
 Корректность всех результатов проверена самостоятельно:
 1. Установлен локальный PHP CLI и выполнена проверка синтаксиса `php -l robot.php` (ошибок нет).
